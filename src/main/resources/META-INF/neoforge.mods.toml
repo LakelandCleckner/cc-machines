@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="cc_machines"
+version="1.1.0"
+displayName="CC Machines"
+authors="LakelandCleckner"
+displayURL="https://github.com/LakelandCleckner/cc-machines"
+description='''Lets ComputerCraft read and control Ender IO, Modern Industrialization, Mob Grinding Utils, Ars Nouveau, RFTools, XNet, Powah and some Supplementaries blocks. Server side only; players don't need it.'''
+displayTest="IGNORE_ALL_VERSION"
+
+[[mixins]]
+config="cc_machines.mixins.json"
+
+[[dependencies.cc_machines]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.cc_machines]]
+modId="computercraft"
+type="required"
+versionRange="[1.113,)"
+ordering="AFTER"
+side="BOTH"

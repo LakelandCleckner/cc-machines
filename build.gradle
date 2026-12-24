@@ -1,0 +1,80 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+group = mod_group
+version = mod_version
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+configurations {
+    enderIo
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client { client() }
+        server { server() }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Compile against the other mods; none of them is bundled.
+    compileOnly 'maven.modrinth:cc-tweaked:1ewzHZYg'
+    compileOnly 'maven.modrinth:modern-industrialization:RlOkEiCK'
+    compileOnly 'maven.modrinth:enderio:Lh2nXYYM'
+    enderIo 'maven.modrinth:enderio:Lh2nXYYM'
+    // Ender IO packs its parts and libraries inside its own jar
+    compileOnly files({ zipTree(configurations.enderIo.singleFile).matching { include 'META-INF/jarjar/*.jar' } })
+    compileOnly 'maven.modrinth:ars-nouveau:QdnXYimH'
+    compileOnly 'maven.modrinth:geckolib:k7D9pAsm'
+    compileOnly 'maven.modrinth:rftools-base:P5CTfcSd'
+    compileOnly 'maven.modrinth:rftools-builder:dkKHG43K'
+    compileOnly 'maven.modrinth:rftools-utility:IPMV4h70'
+    compileOnly 'maven.modrinth:rftools-power:W48OOADW'
+    compileOnly 'maven.modrinth:rftools-storage:HLsY4iCW'
+    compileOnly 'maven.modrinth:xnet:tTXs7Mnf'
+    compileOnly 'maven.modrinth:mcjtylib:6g7v21eb'
+    compileOnly 'maven.modrinth:supplementaries:MpRgZvM7'
+    compileOnly 'maven.modrinth:moonlight:Knz2URAH'
+    compileOnly 'maven.modrinth:powah:1prWLuga'
+    // Mob Grinding Utils is only on CurseForge: put its jar in libs/
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-parameters'
+}
+
+jar {
+    from('LICENSE')
+    manifest.attributes(
+        'Implementation-Title': mod_id,
+        'Implementation-Version': mod_version
+    )
+}

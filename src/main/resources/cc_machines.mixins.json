@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "io.github.lakelandcleckner.ccmachines.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MachineBlockEntityMixin", "CrafterComponentMixin", "RedstoneControlComponentMixin", "PowahTileMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
